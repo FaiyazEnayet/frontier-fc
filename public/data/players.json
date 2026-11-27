@@ -1,0 +1,1434 @@
+[
+  {
+    "id": "10457",
+    "name": "Patrick Bamford",
+    "club": "Norwich City",
+    "position": "FWD",
+    "vaep": 0.30837977520045634,
+    "weeklyWage": 38000.0
+  },
+  {
+    "id": "10779",
+    "name": "Cameron Borthwick-Jackson",
+    "club": "Manchester United",
+    "position": "DEF",
+    "vaep": 0.31918759700922655,
+    "weeklyWage": 2000.0
+  },
+  {
+    "id": "10931",
+    "name": "Joe Allen",
+    "club": "Liverpool",
+    "position": "MID",
+    "vaep": 0.4601357982424145,
+    "weeklyWage": 11000.0
+  },
+  {
+    "id": "10955",
+    "name": "Harry Kane",
+    "club": "Tottenham Hotspur",
+    "position": "FWD",
+    "vaep": 0.6756690413761366,
+    "weeklyWage": 170000.0
+  },
+  {
+    "id": "10956",
+    "name": "Eric Dier",
+    "club": "Tottenham Hotspur",
+    "position": "DEF",
+    "vaep": 0.35587129097245995,
+    "weeklyWage": 53000.0
+  },
+  {
+    "id": "10958",
+    "name": "Chris Smalling",
+    "club": "Manchester United",
+    "position": "DEF",
+    "vaep": 0.26878462458185487,
+    "weeklyWage": 88000.0
+  },
+  {
+    "id": "10960",
+    "name": "Jamie Vardy",
+    "club": "Leicester City",
+    "position": "FWD",
+    "vaep": 0.688229998189292,
+    "weeklyWage": 37000.0
+  },
+  {
+    "id": "11117",
+    "name": "Scott Sinclair",
+    "club": "Aston Villa",
+    "position": "FWD",
+    "vaep": 0.2911548147040347,
+    "weeklyWage": 3000.0
+  },
+  {
+    "id": "11333",
+    "name": "Adama Traoré Diarra",
+    "club": "Aston Villa",
+    "position": "MID",
+    "vaep": 0.3839975212319043,
+    "weeklyWage": 63000.0
+  },
+  {
+    "id": "11386",
+    "name": "Santiago Cazorla González",
+    "club": "Arsenal",
+    "position": "MID",
+    "vaep": 0.5109000051052218,
+    "weeklyWage": 8000.0
+  },
+  {
+    "id": "16027",
+    "name": "Kevin Mbabu",
+    "club": "Newcastle United",
+    "position": "DEF",
+    "vaep": 0.32442180429999995,
+    "weeklyWage": 63000.0
+  },
+  {
+    "id": "16181",
+    "name": "Jordy Clasie",
+    "club": "Southampton",
+    "position": "MID",
+    "vaep": 0.3413865829408297,
+    "weeklyWage": 13000.0
+  },
+  {
+    "id": "18751",
+    "name": "Jack Rodwell",
+    "club": "Sunderland",
+    "position": "DEF",
+    "vaep": 0.25067644412522183,
+    "weeklyWage": 2000.0
+  },
+  {
+    "id": "20005",
+    "name": "Toby Alderweireld",
+    "club": "Tottenham Hotspur",
+    "position": "DEF",
+    "vaep": 0.4276769957596167,
+    "weeklyWage": 37000.0
+  },
+  {
+    "id": "20039",
+    "name": "Anthony Martial",
+    "club": "Manchester United",
+    "position": "FWD",
+    "vaep": 0.5062581540557098,
+    "weeklyWage": 100000.0
+  },
+  {
+    "id": "20066",
+    "name": "Darren Randolph",
+    "club": "West Ham United",
+    "position": "GK",
+    "vaep": 0.2189920132269077,
+    "weeklyWage": 14000.0
+  },
+  {
+    "id": "20527",
+    "name": "Jonas Olsson",
+    "club": "West Bromwich Albion",
+    "position": "GK",
+    "vaep": 0.30690143124016767,
+    "weeklyWage": 550.0
+  },
+  {
+    "id": "20641",
+    "name": "Connor Wickham",
+    "club": "Crystal Palace",
+    "position": "FWD",
+    "vaep": 0.3475875779718075,
+    "weeklyWage": 5000.0
+  },
+  {
+    "id": "21254",
+    "name": "Carl Jenkinson",
+    "club": "West Ham United",
+    "position": "DEF",
+    "vaep": 0.3986749315304652,
+    "weeklyWage": 700.0
+  },
+  {
+    "id": "22281",
+    "name": "Duncan Watmore",
+    "club": "Sunderland",
+    "position": "FWD",
+    "vaep": 0.4559776519421279,
+    "weeklyWage": 13000.0
+  },
+  {
+    "id": "22702",
+    "name": "Jonathan Leko",
+    "club": "West Bromwich Albion",
+    "position": "FWD",
+    "vaep": 0.38717889413055395,
+    "weeklyWage": 5000.0
+  },
+  {
+    "id": "23635",
+    "name": "John Ruddy",
+    "club": "Norwich City",
+    "position": "GK",
+    "vaep": 0.4610569878626183,
+    "weeklyWage": 6000.0
+  },
+  {
+    "id": "23742",
+    "name": "Vadis Odjidja-Ofoe",
+    "club": "Norwich City",
+    "position": "MID",
+    "vaep": 0.37335258705743446,
+    "weeklyWage": 550.0
+  },
+  {
+    "id": "28782",
+    "name": "Ritchie De Laet",
+    "club": "Leicester City",
+    "position": "DEF",
+    "vaep": 0.3944356516956323,
+    "weeklyWage": 19000.0
+  },
+  {
+    "id": "2988",
+    "name": "Memphis Depay",
+    "club": "Manchester United",
+    "position": "FWD",
+    "vaep": 0.39704283542121793,
+    "weeklyWage": 84000.0
+  },
+  {
+    "id": "3041",
+    "name": "Ciaran Clark",
+    "club": "Aston Villa",
+    "position": "DEF",
+    "vaep": 0.3464525452241719,
+    "weeklyWage": 12000.0
+  },
+  {
+    "id": "3049",
+    "name": "Matt Ritchie",
+    "club": "AFC Bournemouth",
+    "position": "MID",
+    "vaep": 0.42299042980247503,
+    "weeklyWage": 51000.0
+  },
+  {
+    "id": "3057",
+    "name": "Jonjo Shelvey",
+    "club": "Newcastle United",
+    "position": "MID",
+    "vaep": 0.4476544282922129,
+    "weeklyWage": 53000.0
+  },
+  {
+    "id": "3062",
+    "name": "Aaron Cresswell",
+    "club": "West Ham United",
+    "position": "DEF",
+    "vaep": 0.34708143024666593,
+    "weeklyWage": 52000.0
+  },
+  {
+    "id": "3065",
+    "name": "Paul Dummett",
+    "club": "Newcastle United",
+    "position": "DEF",
+    "vaep": 0.2939652951172387,
+    "weeklyWage": 53000.0
+  },
+  {
+    "id": "3076",
+    "name": "Ayoze Pérez Gutiérrez",
+    "club": "Newcastle United",
+    "position": "MID",
+    "vaep": 0.4215536366603607,
+    "weeklyWage": 30000.0
+  },
+  {
+    "id": "3077",
+    "name": "Jan Vertonghen",
+    "club": "Tottenham Hotspur",
+    "position": "DEF",
+    "vaep": 0.2967353148367423,
+    "weeklyWage": 20000.0
+  },
+  {
+    "id": "3081",
+    "name": "Jamaal Lascelles",
+    "club": "Newcastle United",
+    "position": "DEF",
+    "vaep": 0.3625665886511093,
+    "weeklyWage": 78000.0
+  },
+  {
+    "id": "3083",
+    "name": "Heung-Min Son",
+    "club": "Tottenham Hotspur",
+    "position": "FWD",
+    "vaep": 0.43962391631733994,
+    "weeklyWage": 170000.0
+  },
+  {
+    "id": "3086",
+    "name": "Ben Davies",
+    "club": "Tottenham Hotspur",
+    "position": "DEF",
+    "vaep": 0.3226604631092581,
+    "weeklyWage": 65000.0
+  },
+  {
+    "id": "3089",
+    "name": "Kevin De Bruyne",
+    "club": "Manchester City",
+    "position": "MID",
+    "vaep": 0.6020778112524742,
+    "weeklyWage": 350000.0
+  },
+  {
+    "id": "3091",
+    "name": "Moussa Sissoko",
+    "club": "Newcastle United",
+    "position": "MID",
+    "vaep": 0.33090684608066934,
+    "weeklyWage": 19000.0
+  },
+  {
+    "id": "3092",
+    "name": "Dwight Gayle",
+    "club": "Crystal Palace",
+    "position": "FWD",
+    "vaep": 0.4337823580775445,
+    "weeklyWage": 8000.0
+  },
+  {
+    "id": "3098",
+    "name": "Victor Wanyama",
+    "club": "Southampton",
+    "position": "MID",
+    "vaep": 0.3365952302384299,
+    "weeklyWage": 6000.0
+  },
+  {
+    "id": "3099",
+    "name": "Hugo Lloris",
+    "club": "Tottenham Hotspur",
+    "position": "GK",
+    "vaep": 0.5076975979640272,
+    "weeklyWage": 6000.0
+  },
+  {
+    "id": "3196",
+    "name": "Wahbi Khazri",
+    "club": "Sunderland",
+    "position": "FWD",
+    "vaep": 0.4622527055779388,
+    "weeklyWage": 21000.0
+  },
+  {
+    "id": "3205",
+    "name": "Kyle Walker",
+    "club": "Tottenham Hotspur",
+    "position": "DEF",
+    "vaep": 0.35590901818933635,
+    "weeklyWage": 155000.0
+  },
+  {
+    "id": "3233",
+    "name": "Raheem Sterling",
+    "club": "Manchester City",
+    "position": "MID",
+    "vaep": 0.4755958785698805,
+    "weeklyWage": 130000.0
+  },
+  {
+    "id": "3244",
+    "name": "John Stones",
+    "club": "Everton",
+    "position": "DEF",
+    "vaep": 0.2557674605276833,
+    "weeklyWage": 180000.0
+  },
+  {
+    "id": "3254",
+    "name": "Florian Thauvin",
+    "club": "Newcastle United",
+    "position": "FWD",
+    "vaep": 0.4200136347776848,
+    "weeklyWage": 17000.0
+  },
+  {
+    "id": "3262",
+    "name": "Łukasz Fabiański",
+    "club": "Swansea City",
+    "position": "GK",
+    "vaep": 0.5933316073707227,
+    "weeklyWage": 35000.0
+  },
+  {
+    "id": "3272",
+    "name": "Oriol Romeu Vidal",
+    "club": "Southampton",
+    "position": "MID",
+    "vaep": 0.3693056358459144,
+    "weeklyWage": 125000.0
+  },
+  {
+    "id": "3286",
+    "name": "Nathan Redmond",
+    "club": "Norwich City",
+    "position": "MID",
+    "vaep": 0.48803368174979966,
+    "weeklyWage": 41000.0
+  },
+  {
+    "id": "3290",
+    "name": "Federico Fernández",
+    "club": "Swansea City",
+    "position": "DEF",
+    "vaep": 0.3802508763604012,
+    "weeklyWage": 12000.0
+  },
+  {
+    "id": "3293",
+    "name": "Jesse Lingard",
+    "club": "Manchester United",
+    "position": "MID",
+    "vaep": 0.4154780115374303,
+    "weeklyWage": 8000.0
+  },
+  {
+    "id": "3297",
+    "name": "Andros Townsend",
+    "club": "Newcastle United",
+    "position": "MID",
+    "vaep": 0.5594610503453701,
+    "weeklyWage": 39000.0
+  },
+  {
+    "id": "3300",
+    "name": "Maya Yoshida",
+    "club": "Southampton",
+    "position": "DEF",
+    "vaep": 0.3646353196076571,
+    "weeklyWage": 6000.0
+  },
+  {
+    "id": "3302",
+    "name": "Nordin Amrabat",
+    "club": "Watford",
+    "position": "MID",
+    "vaep": 0.3478965135070826,
+    "weeklyWage": 950.0
+  },
+  {
+    "id": "3306",
+    "name": "Nathan Aké",
+    "club": "Watford",
+    "position": "DEF",
+    "vaep": 0.3150248439720126,
+    "weeklyWage": 135000.0
+  },
+  {
+    "id": "3307",
+    "name": "Marc Albrighton",
+    "club": "Leicester City",
+    "position": "MID",
+    "vaep": 0.45928927698680666,
+    "weeklyWage": 19000.0
+  },
+  {
+    "id": "3308",
+    "name": "Kieran Trippier",
+    "club": "Tottenham Hotspur",
+    "position": "DEF",
+    "vaep": 0.42042166833856887,
+    "weeklyWage": 150000.0
+  },
+  {
+    "id": "3310",
+    "name": "Tom Carroll",
+    "club": "Tottenham Hotspur",
+    "position": "MID",
+    "vaep": 0.41323281986435134,
+    "weeklyWage": 2000.0
+  },
+  {
+    "id": "3311",
+    "name": "Daley Blind",
+    "club": "Manchester United",
+    "position": "DEF",
+    "vaep": 0.4161607520534438,
+    "weeklyWage": 29000.0
+  },
+  {
+    "id": "3312",
+    "name": "Demarai Gray",
+    "club": "Leicester City",
+    "position": "MID",
+    "vaep": 0.38237564084803133,
+    "weeklyWage": 31000.0
+  },
+  {
+    "id": "3316",
+    "name": "James Tomkins",
+    "club": "West Ham United",
+    "position": "DEF",
+    "vaep": 0.33177979675673197,
+    "weeklyWage": 19000.0
+  },
+  {
+    "id": "3318",
+    "name": "Marcus Rashford",
+    "club": "Manchester United",
+    "position": "MID",
+    "vaep": 0.4832969020375718,
+    "weeklyWage": 130000.0
+  },
+  {
+    "id": "3321",
+    "name": "Patrick van Aanholt",
+    "club": "Sunderland",
+    "position": "DEF",
+    "vaep": 0.3696424118465811,
+    "weeklyWage": 33000.0
+  },
+  {
+    "id": "3325",
+    "name": "Marko Arnautović",
+    "club": "Stoke City",
+    "position": "FWD",
+    "vaep": 0.5133173662657163,
+    "weeklyWage": 44000.0
+  },
+  {
+    "id": "3326",
+    "name": "Chung-Yong Lee",
+    "club": "Crystal Palace",
+    "position": "MID",
+    "vaep": 0.42684562465604337,
+    "weeklyWage": 5000.0
+  },
+  {
+    "id": "3328",
+    "name": "James Ward-Prowse",
+    "club": "Southampton",
+    "position": "MID",
+    "vaep": 0.3867694357565503,
+    "weeklyWage": 75000.0
+  },
+  {
+    "id": "3329",
+    "name": "Cédric Ricardo Alves Soares",
+    "club": "Southampton",
+    "position": "DEF",
+    "vaep": 0.35978621906926384,
+    "weeklyWage": 60000.0
+  },
+  {
+    "id": "3339",
+    "name": "Asmir Begović",
+    "club": "Chelsea",
+    "position": "GK",
+    "vaep": 0.3434769627214277,
+    "weeklyWage": 6000.0
+  },
+  {
+    "id": "3340",
+    "name": "Kyle Naughton",
+    "club": "Swansea City",
+    "position": "DEF",
+    "vaep": 0.35117982894806077,
+    "weeklyWage": 11000.0
+  },
+  {
+    "id": "3341",
+    "name": "Steve Cook",
+    "club": "AFC Bournemouth",
+    "position": "DEF",
+    "vaep": 0.3812895866597629,
+    "weeklyWage": 13000.0
+  },
+  {
+    "id": "3346",
+    "name": "Joshua King",
+    "club": "AFC Bournemouth",
+    "position": "FWD",
+    "vaep": 0.37721626698337424,
+    "weeklyWage": 32000.0
+  },
+  {
+    "id": "3349",
+    "name": "Michail Antonio",
+    "club": "West Ham United",
+    "position": "FWD",
+    "vaep": 0.5916191915826937,
+    "weeklyWage": 71000.0
+  },
+  {
+    "id": "3381",
+    "name": "Nemanja Matić",
+    "club": "Chelsea",
+    "position": "MID",
+    "vaep": 0.4077442976800635,
+    "weeklyWage": 40000.0
+  },
+  {
+    "id": "3382",
+    "name": "Luke Shaw",
+    "club": "Manchester United",
+    "position": "DEF",
+    "vaep": 0.33006649769674434,
+    "weeklyWage": 120000.0
+  },
+  {
+    "id": "3389",
+    "name": "Eliaquim Mangala",
+    "club": "Manchester City",
+    "position": "DEF",
+    "vaep": 0.2518114034579765,
+    "weeklyWage": 6000.0
+  },
+  {
+    "id": "3443",
+    "name": "Joel Ward",
+    "club": "Crystal Palace",
+    "position": "DEF",
+    "vaep": 0.3666438155146071,
+    "weeklyWage": 28000.0
+  },
+  {
+    "id": "3445",
+    "name": "Radamel Falcao García Zárate",
+    "club": "Chelsea",
+    "position": "FWD",
+    "vaep": 0.4188986794762788,
+    "weeklyWage": 15000.0
+  },
+  {
+    "id": "3448",
+    "name": "Martin Kelly",
+    "club": "Crystal Palace",
+    "position": "DEF",
+    "vaep": 0.29428099576387656,
+    "weeklyWage": 15000.0
+  },
+  {
+    "id": "3450",
+    "name": "Jordan Ayew",
+    "club": "Aston Villa",
+    "position": "MID",
+    "vaep": 0.37388312094305065,
+    "weeklyWage": 36000.0
+  },
+  {
+    "id": "3467",
+    "name": "Erik Pieters",
+    "club": "Stoke City",
+    "position": "DEF",
+    "vaep": 0.3347017549410334,
+    "weeklyWage": 22000.0
+  },
+  {
+    "id": "3468",
+    "name": "Jordan Pickford",
+    "club": "Sunderland",
+    "position": "GK",
+    "vaep": 0.5228637323997519,
+    "weeklyWage": 45000.0
+  },
+  {
+    "id": "3471",
+    "name": "Dejan Lovren",
+    "club": "Liverpool",
+    "position": "DEF",
+    "vaep": 0.28859928431132825,
+    "weeklyWage": 26000.0
+  },
+  {
+    "id": "3472",
+    "name": "Willian Borges da Silva",
+    "club": "Chelsea",
+    "position": "MID",
+    "vaep": 0.5160380413607637,
+    "weeklyWage": 71000.0
+  },
+  {
+    "id": "3476",
+    "name": "Muhamed Bešić",
+    "club": "Everton",
+    "position": "MID",
+    "vaep": 0.3595619659925359,
+    "weeklyWage": 500.0
+  },
+  {
+    "id": "3482",
+    "name": "James Collins",
+    "club": "West Ham United",
+    "position": "FWD",
+    "vaep": 0.3557517812745811,
+    "weeklyWage": 5000.0
+  },
+  {
+    "id": "3488",
+    "name": "Wayne Hennessey",
+    "club": "Crystal Palace",
+    "position": "GK",
+    "vaep": 0.4831242486282865,
+    "weeklyWage": 17000.0
+  },
+  {
+    "id": "3493",
+    "name": "Emre Can",
+    "club": "Liverpool",
+    "position": "MID",
+    "vaep": 0.3677545273679078,
+    "weeklyWage": 57000.0
+  },
+  {
+    "id": "3495",
+    "name": "Joe Gomez",
+    "club": "Liverpool",
+    "position": "DEF",
+    "vaep": 0.3237451156089847,
+    "weeklyWage": 100000.0
+  },
+  {
+    "id": "3504",
+    "name": "Ruben Loftus-Cheek",
+    "club": "Chelsea",
+    "position": "MID",
+    "vaep": 0.41661898058301206,
+    "weeklyWage": 74000.0
+  },
+  {
+    "id": "3507",
+    "name": "Wilfried Zaha",
+    "club": "Crystal Palace",
+    "position": "MID",
+    "vaep": 0.37836995953958524,
+    "weeklyWage": 53000.0
+  },
+  {
+    "id": "3509",
+    "name": "Thibaut Courtois",
+    "club": "Chelsea",
+    "position": "GK",
+    "vaep": 0.4544789663490457,
+    "weeklyWage": 250000.0
+  },
+  {
+    "id": "3511",
+    "name": "Héctor Bellerín Moruno",
+    "club": "Arsenal",
+    "position": "DEF",
+    "vaep": 0.3445638723317027,
+    "weeklyWage": 23000.0
+  },
+  {
+    "id": "3514",
+    "name": "James McClean",
+    "club": "West Bromwich Albion",
+    "position": "DEF",
+    "vaep": 0.33259528836397834,
+    "weeklyWage": 7000.0
+  },
+  {
+    "id": "3515",
+    "name": "Alberto Moreno Pérez",
+    "club": "Liverpool",
+    "position": "DEF",
+    "vaep": 0.3557458741147007,
+    "weeklyWage": 27000.0
+  },
+  {
+    "id": "3517",
+    "name": "Aaron Ramsey",
+    "club": "Arsenal",
+    "position": "MID",
+    "vaep": 0.4910551486961831,
+    "weeklyWage": 17000.0
+  },
+  {
+    "id": "3520",
+    "name": "Jeffrey Schlupp",
+    "club": "Leicester City",
+    "position": "MID",
+    "vaep": 0.3527277172710974,
+    "weeklyWage": 33000.0
+  },
+  {
+    "id": "3523",
+    "name": "Craig Dawson",
+    "club": "West Bromwich Albion",
+    "position": "DEF",
+    "vaep": 0.40187225922802694,
+    "weeklyWage": 55000.0
+  },
+  {
+    "id": "3525",
+    "name": "Alex Oxlade-Chamberlain",
+    "club": "Arsenal",
+    "position": "MID",
+    "vaep": 0.4017279427645756,
+    "weeklyWage": 30000.0
+  },
+  {
+    "id": "3533",
+    "name": "Xherdan Shaqiri",
+    "club": "Stoke City",
+    "position": "MID",
+    "vaep": 0.411742742918514,
+    "weeklyWage": 8000.0
+  },
+  {
+    "id": "3535",
+    "name": "Roberto Firmino Barbosa de Oliveira",
+    "club": "Liverpool",
+    "position": "FWD",
+    "vaep": 0.6321352450011121,
+    "weeklyWage": 48000.0
+  },
+  {
+    "id": "3537",
+    "name": "Jack Butland",
+    "club": "Stoke City",
+    "position": "GK",
+    "vaep": 0.3692399564559433,
+    "weeklyWage": 36000.0
+  },
+  {
+    "id": "3539",
+    "name": "Simon Mignolet",
+    "club": "Liverpool",
+    "position": "GK",
+    "vaep": 0.27100957279097554,
+    "weeklyWage": 14000.0
+  },
+  {
+    "id": "3567",
+    "name": "Georginio Wijnaldum",
+    "club": "Newcastle United",
+    "position": "MID",
+    "vaep": 0.43466232446420305,
+    "weeklyWage": 37000.0
+  },
+  {
+    "id": "3576",
+    "name": "Martin Olsson",
+    "club": "Norwich City",
+    "position": "DEF",
+    "vaep": 0.3105843507465409,
+    "weeklyWage": 2000.0
+  },
+  {
+    "id": "3583",
+    "name": "Ashley Westwood",
+    "club": "Aston Villa",
+    "position": "MID",
+    "vaep": 0.382324753250574,
+    "weeklyWage": 8000.0
+  },
+  {
+    "id": "3585",
+    "name": "Erik Lamela",
+    "club": "Tottenham Hotspur",
+    "position": "FWD",
+    "vaep": 0.45767224056860845,
+    "weeklyWage": 34000.0
+  },
+  {
+    "id": "3594",
+    "name": "Danny Rose",
+    "club": "Tottenham Hotspur",
+    "position": "FWD",
+    "vaep": 0.3763291138336532,
+    "weeklyWage": 3000.0
+  },
+  {
+    "id": "3595",
+    "name": "Manuel Lanzini",
+    "club": "West Ham United",
+    "position": "MID",
+    "vaep": 0.4997041085910492,
+    "weeklyWage": 18000.0
+  },
+  {
+    "id": "3606",
+    "name": "Ander Herrera Agüera",
+    "club": "Manchester United",
+    "position": "MID",
+    "vaep": 0.4308438401553769,
+    "weeklyWage": 32000.0
+  },
+  {
+    "id": "3612",
+    "name": "Ashley Young",
+    "club": "Manchester United",
+    "position": "DEF",
+    "vaep": 0.3937007771735404,
+    "weeklyWage": 22000.0
+  },
+  {
+    "id": "3616",
+    "name": "Callum Wilson",
+    "club": "AFC Bournemouth",
+    "position": "FWD",
+    "vaep": 0.5797676631383561,
+    "weeklyWage": 135000.0
+  },
+  {
+    "id": "3619",
+    "name": "Alex McCarthy",
+    "club": "Crystal Palace",
+    "position": "GK",
+    "vaep": 0.503944099445958,
+    "weeklyWage": 20000.0
+  },
+  {
+    "id": "3629",
+    "name": "Sadio Mané",
+    "club": "Southampton",
+    "position": "MID",
+    "vaep": 0.5976993802933257,
+    "weeklyWage": 74000.0
+  },
+  {
+    "id": "3647",
+    "name": "Alex Iwobi",
+    "club": "Arsenal",
+    "position": "MID",
+    "vaep": 0.4821758158703121,
+    "weeklyWage": 71000.0
+  },
+  {
+    "id": "3649",
+    "name": "Karl Darlow",
+    "club": "Newcastle United",
+    "position": "GK",
+    "vaep": 0.43794534874166713,
+    "weeklyWage": 25000.0
+  },
+  {
+    "id": "3651",
+    "name": "Matt Targett",
+    "club": "Southampton",
+    "position": "DEF",
+    "vaep": 0.29010881727996346,
+    "weeklyWage": 71000.0
+  },
+  {
+    "id": "3652",
+    "name": "Tom Davies",
+    "club": "Everton",
+    "position": "MID",
+    "vaep": 0.3882756640499404,
+    "weeklyWage": 23000.0
+  },
+  {
+    "id": "3658",
+    "name": "DeAndre Yedlin",
+    "club": "Sunderland",
+    "position": "DEF",
+    "vaep": 0.2996124472774937,
+    "weeklyWage": 6000.0
+  },
+  {
+    "id": "3666",
+    "name": "Robert Kenedy Nunes do Nascimento",
+    "club": "Chelsea",
+    "position": "MID",
+    "vaep": 0.41171537837185185,
+    "weeklyWage": 10000.0
+  },
+  {
+    "id": "3669",
+    "name": "Virgil van Dijk",
+    "club": "Southampton",
+    "position": "DEF",
+    "vaep": 0.34094504131874154,
+    "weeklyWage": 220000.0
+  },
+  {
+    "id": "3684",
+    "name": "Cheikhou Kouyaté",
+    "club": "West Ham United",
+    "position": "MID",
+    "vaep": 0.38469146553260625,
+    "weeklyWage": 45000.0
+  },
+  {
+    "id": "3685",
+    "name": "Jay Rodriguez",
+    "club": "Southampton",
+    "position": "FWD",
+    "vaep": 0.31614123421602347,
+    "weeklyWage": 34000.0
+  },
+  {
+    "id": "3709",
+    "name": "Daniel Amartey",
+    "club": "Leicester City",
+    "position": "DEF",
+    "vaep": 0.33956329387178796,
+    "weeklyWage": 15000.0
+  },
+  {
+    "id": "3713",
+    "name": "Calum Chambers",
+    "club": "Arsenal",
+    "position": "DEF",
+    "vaep": 0.3252962805720976,
+    "weeklyWage": 56000.0
+  },
+  {
+    "id": "3721",
+    "name": "Etienne Capoue",
+    "club": "Watford",
+    "position": "MID",
+    "vaep": 0.3290110177879475,
+    "weeklyWage": 42000.0
+  },
+  {
+    "id": "3726",
+    "name": "Gerard Deulofeu Lázaro",
+    "club": "Everton",
+    "position": "FWD",
+    "vaep": 0.5420554584746449,
+    "weeklyWage": 25000.0
+  },
+  {
+    "id": "3731",
+    "name": "Adrian Mariappa",
+    "club": "Crystal Palace",
+    "position": "DEF",
+    "vaep": 0.3421614691073854,
+    "weeklyWage": 2000.0
+  },
+  {
+    "id": "3814",
+    "name": "Riyad Mahrez",
+    "club": "Leicester City",
+    "position": "MID",
+    "vaep": 0.7265683608396977,
+    "weeklyWage": 72000.0
+  },
+  {
+    "id": "3815",
+    "name": "Kasper Schmeichel",
+    "club": "Leicester City",
+    "position": "GK",
+    "vaep": 0.6910699837628305,
+    "weeklyWage": 17000.0
+  },
+  {
+    "id": "3831",
+    "name": "Dušan Tadić",
+    "club": "Southampton",
+    "position": "FWD",
+    "vaep": 0.6115905233433123,
+    "weeklyWage": 52000.0
+  },
+  {
+    "id": "3843",
+    "name": "Angelo Obinze Ogbonna",
+    "club": "West Ham United",
+    "position": "DEF",
+    "vaep": 0.2847424935076672,
+    "weeklyWage": 38000.0
+  },
+  {
+    "id": "3897",
+    "name": "Pedro Mba Obiang Avomo",
+    "club": "West Ham United",
+    "position": "MID",
+    "vaep": 0.3496541621934252,
+    "weeklyWage": 10000.0
+  },
+  {
+    "id": "3957",
+    "name": "César Azpilicueta Tanco",
+    "club": "Chelsea",
+    "position": "DEF",
+    "vaep": 0.36677175072888996,
+    "weeklyWage": 51000.0
+  },
+  {
+    "id": "3960",
+    "name": "José Miguel da Rocha Fonte",
+    "club": "Southampton",
+    "position": "DEF",
+    "vaep": 0.36220205837508596,
+    "weeklyWage": 9000.0
+  },
+  {
+    "id": "3961",
+    "name": "N''Golo Kanté",
+    "club": "Leicester City",
+    "position": "MID",
+    "vaep": 0.39154204371419427,
+    "weeklyWage": 67000.0
+  },
+  {
+    "id": "3966",
+    "name": "Charlie Austin",
+    "club": "Southampton",
+    "position": "FWD",
+    "vaep": 0.43970971339044496,
+    "weeklyWage": 4000.0
+  },
+  {
+    "id": "3970",
+    "name": "Fraser Forster",
+    "club": "Southampton",
+    "position": "GK",
+    "vaep": 0.30438074575335483,
+    "weeklyWage": 28000.0
+  },
+  {
+    "id": "3991",
+    "name": "Allan Romeo Nyom",
+    "club": "Watford",
+    "position": "DEF",
+    "vaep": 0.35793733641793263,
+    "weeklyWage": 6000.0
+  },
+  {
+    "id": "4045",
+    "name": "Leroy Fer",
+    "club": "Swansea City",
+    "position": "MID",
+    "vaep": 0.3717670457552458,
+    "weeklyWage": 13000.0
+  },
+  {
+    "id": "4097",
+    "name": "Matt Grimes",
+    "club": "Swansea City",
+    "position": "MID",
+    "vaep": 0.39023157933721475,
+    "weeklyWage": 23000.0
+  },
+  {
+    "id": "41185",
+    "name": "Jakob Haugaard",
+    "club": "Stoke City",
+    "position": "GK",
+    "vaep": 0.27777149837662546,
+    "weeklyWage": 1000.0
+  },
+  {
+    "id": "4243",
+    "name": "Cameron Brannagan",
+    "club": "Liverpool",
+    "position": "MID",
+    "vaep": 0.4104841033306413,
+    "weeklyWage": 6000.0
+  },
+  {
+    "id": "4269",
+    "name": "Aleksandar Mitrović",
+    "club": "Newcastle United",
+    "position": "FWD",
+    "vaep": 0.4211609445667499,
+    "weeklyWage": 59000.0
+  },
+  {
+    "id": "4271",
+    "name": "Andy Carroll",
+    "club": "West Ham United",
+    "position": "FWD",
+    "vaep": 0.5964950980227686,
+    "weeklyWage": 4000.0
+  },
+  {
+    "id": "4273",
+    "name": "Reece Oxford",
+    "club": "West Ham United",
+    "position": "DEF",
+    "vaep": 0.2994861256374833,
+    "weeklyWage": 17000.0
+  },
+  {
+    "id": "4275",
+    "name": "Ross Barkley",
+    "club": "Everton",
+    "position": "MID",
+    "vaep": 0.5127198345052055,
+    "weeklyWage": 49000.0
+  },
+  {
+    "id": "42946",
+    "name": "Guangtai Jiang",
+    "club": "Everton",
+    "position": "DEF",
+    "vaep": 0.28685639823271425,
+    "weeklyWage": 18000.0
+  },
+  {
+    "id": "4347",
+    "name": "Jordan Amavi",
+    "club": "Aston Villa",
+    "position": "DEF",
+    "vaep": 0.343295597240184,
+    "weeklyWage": 18000.0
+  },
+  {
+    "id": "4416",
+    "name": "Max-Alain Gradel",
+    "club": "AFC Bournemouth",
+    "position": "MID",
+    "vaep": 0.3711360401258886,
+    "weeklyWage": 8000.0
+  },
+  {
+    "id": "4587",
+    "name": "Matteo Darmian",
+    "club": "Manchester United",
+    "position": "DEF",
+    "vaep": 0.3502808502292405,
+    "weeklyWage": 80000.0
+  },
+  {
+    "id": "4589",
+    "name": "Séamus Coleman",
+    "club": "Everton",
+    "position": "DEF",
+    "vaep": 0.36576564738902195,
+    "weeklyWage": 33000.0
+  },
+  {
+    "id": "4700",
+    "name": "Matthew Pennington",
+    "club": "Everton",
+    "position": "DEF",
+    "vaep": 0.35179202897796047,
+    "weeklyWage": 5000.0
+  },
+  {
+    "id": "4726",
+    "name": "Kyle Bartley",
+    "club": "Swansea City",
+    "position": "DEF",
+    "vaep": 0.31854605607562064,
+    "weeklyWage": 20000.0
+  },
+  {
+    "id": "4807",
+    "name": "Cameron Jerome",
+    "club": "Norwich City",
+    "position": "FWD",
+    "vaep": 0.284110605966044,
+    "weeklyWage": 2000.0
+  },
+  {
+    "id": "4831",
+    "name": "Nacer Chadli",
+    "club": "Tottenham Hotspur",
+    "position": "MID",
+    "vaep": 0.3804487163863576,
+    "weeklyWage": 8000.0
+  },
+  {
+    "id": "4840",
+    "name": "Massadio Haïdara",
+    "club": "Newcastle United",
+    "position": "DEF",
+    "vaep": 0.31881416584304434,
+    "weeklyWage": 26000.0
+  },
+  {
+    "id": "5110",
+    "name": "Henri Saivet",
+    "club": "Newcastle United",
+    "position": "MID",
+    "vaep": 0.3914099729766374,
+    "weeklyWage": 4000.0
+  },
+  {
+    "id": "5836",
+    "name": "Bryan Oviedo",
+    "club": "Everton",
+    "position": "DEF",
+    "vaep": 0.3227402829909939,
+    "weeklyWage": 2000.0
+  },
+  {
+    "id": "6330",
+    "name": "Adnan Januzaj",
+    "club": "Manchester United",
+    "position": "FWD",
+    "vaep": 0.49368675973850323,
+    "weeklyWage": 30000.0
+  },
+  {
+    "id": "6409",
+    "name": "Adam Smith",
+    "club": "AFC Bournemouth",
+    "position": "DEF",
+    "vaep": 0.3830575640834709,
+    "weeklyWage": 36000.0
+  },
+  {
+    "id": "6695",
+    "name": "Juan Miguel Jiménez López",
+    "club": "Southampton",
+    "position": "MID",
+    "vaep": 0.3608468036191636,
+    "weeklyWage": 26000.0
+  },
+  {
+    "id": "6746",
+    "name": "Gabriel Armando de Abreu",
+    "club": "Arsenal",
+    "position": "DEF",
+    "vaep": 0.34113995630310523,
+    "weeklyWage": 43000.0
+  },
+  {
+    "id": "6821",
+    "name": "Jesús Navas González",
+    "club": "Manchester City",
+    "position": "DEF",
+    "vaep": 0.37627618718327455,
+    "weeklyWage": 22000.0
+  },
+  {
+    "id": "7153",
+    "name": "Jordan Veretout",
+    "club": "Aston Villa",
+    "position": "MID",
+    "vaep": 0.33444481994496933,
+    "weeklyWage": 47000.0
+  },
+  {
+    "id": "7171",
+    "name": "Fabio Borini",
+    "club": "Sunderland",
+    "position": "FWD",
+    "vaep": 0.426156224134172,
+    "weeklyWage": 5000.0
+  },
+  {
+    "id": "7745",
+    "name": "Steven Berghuis",
+    "club": "Watford",
+    "position": "FWD",
+    "vaep": 0.40725056931431003,
+    "weeklyWage": 25000.0
+  },
+  {
+    "id": "7848",
+    "name": "Matt Miazga",
+    "club": "Chelsea",
+    "position": "DEF",
+    "vaep": 0.3569238768709425,
+    "weeklyWage": 7000.0
+  },
+  {
+    "id": "8251",
+    "name": "Marco van Ginkel",
+    "club": "Stoke City",
+    "position": "MID",
+    "vaep": 0.36427299949993436,
+    "weeklyWage": 8000.0
+  },
+  {
+    "id": "8520",
+    "name": "Nabil Bentaleb",
+    "club": "Tottenham Hotspur",
+    "position": "MID",
+    "vaep": 0.3763516361844503,
+    "weeklyWage": 33000.0
+  },
+  {
+    "id": "9536",
+    "name": "Modou Barrow",
+    "club": "Swansea City",
+    "position": "MID",
+    "vaep": 0.38078831896008564,
+    "weeklyWage": 18000.0
+  },
+  {
+    "id": "9539",
+    "name": "Vito Mannone",
+    "club": "Sunderland",
+    "position": "GK",
+    "vaep": 0.48893443899268785,
+    "weeklyWage": 11000.0
+  },
+  {
+    "id": "9551",
+    "name": "Callum McManaman",
+    "club": "West Bromwich Albion",
+    "position": "MID",
+    "vaep": 0.3463208309979372,
+    "weeklyWage": 2000.0
+  },
+  {
+    "id": "9554",
+    "name": "Steven Fletcher",
+    "club": "Sunderland",
+    "position": "FWD",
+    "vaep": 0.4384283962944543,
+    "weeklyWage": 4000.0
+  },
+  {
+    "id": "9563",
+    "name": "Kristoffer Nordfeldt",
+    "club": "Swansea City",
+    "position": "GK",
+    "vaep": 0.4108009534696185,
+    "weeklyWage": 3000.0
+  },
+  {
+    "id": "9629",
+    "name": "Stephen Kingsley",
+    "club": "Swansea City",
+    "position": "DEF",
+    "vaep": 0.3071998560502114,
+    "weeklyWage": 5000.0
+  },
+  {
+    "id": "9638",
+    "name": "Jack Grealish",
+    "club": "Aston Villa",
+    "position": "FWD",
+    "vaep": 0.3653412328462462,
+    "weeklyWage": 200000.0
+  },
+  {
+    "id": "9648",
+    "name": "Paddy McNair",
+    "club": "Manchester United",
+    "position": "DEF",
+    "vaep": 0.349857481584143,
+    "weeklyWage": 20000.0
+  },
+  {
+    "id": "9649",
+    "name": "Jack Colback",
+    "club": "Newcastle United",
+    "position": "MID",
+    "vaep": 0.32853855778580837,
+    "weeklyWage": 8000.0
+  },
+  {
+    "id": "9914",
+    "name": "Danny Ward",
+    "club": "Liverpool",
+    "position": "GK",
+    "vaep": 0.28820409848741496,
+    "weeklyWage": 22000.0
+  },
+  {
+    "id": "9930",
+    "name": "Ryan Bennett",
+    "club": "Norwich City",
+    "position": "DEF",
+    "vaep": 0.29087347812332504,
+    "weeklyWage": 2000.0
+  }
+]

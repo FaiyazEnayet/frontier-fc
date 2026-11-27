@@ -1,0 +1,23 @@
+name = "frontier-fc"
+main = "worker.ts"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat", "assets_navigation_has_no_effect"]
+[assets]
+directory = "dist"
+binding = "ASSETS"
+not_found_handling = "none"
+run_worker_first = ["/api/*", "/ws/*", "/internal/*", "/v1/*", "/_deepspace/*", "/llms.txt", "/llms-full.txt", "/.well-known/mcp", "/.well-known/mcp.json", "/.well-known/mcp/*"]
+[vars]
+DEEPSPACE_APP_ID = "__APP_ID__"
+APP_NAME = "frontier-fc"
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["AppRecordRoom", "AppPresenceRoom"]
+[durable_objects]
+bindings = [
+  { name = "RECORD_ROOMS", class_name = "AppRecordRoom" },
+  { name = "PRESENCE_ROOMS", class_name = "AppPresenceRoom" }
+]
+[dev]
+port = 8780
+inspector_port = 9237

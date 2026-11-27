@@ -1,0 +1,11 @@
+{
+  "source": "https://github.com/FaiyazEnayet/efficient-frontier-fc/blob/f1abe1e5ff3fde0c75e78ce3eab6dcbb2dd7f8ca/runs/five_leagues/results.json",
+  "budgets_eur": [
+    300000,
+    500000,
+    700000
+  ],
+  "feature_version": 4,
+  "model_config": "fc6_pool",
+  "league": "English Premier League"
+}

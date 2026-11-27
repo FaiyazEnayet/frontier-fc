@@ -1,0 +1,2 @@
+import { players, meta, BUDGET, money } from '../lib/engine'
+export function StaticPreview() { return <main className="boot"><span className="eyebrow">FRONTIER FC / HISTORICAL DRAFT</span><h1>Beat the frontier.</h1><p>{meta.attribution}</p><p>Draft a 4–4–2 XI. Weekly wage cap: {money(BUDGET)}. Connecting sign-in and the shared room…</p><div className="preview-pool">{players.slice(0,12).map(p => <p key={p.id}><strong>{p.name}</strong> · {p.club} · {p.position} · {p.vaep.toFixed(3)} VAEP/90 · {money(p.weeklyWage)}/week</p>)}</div></main> }

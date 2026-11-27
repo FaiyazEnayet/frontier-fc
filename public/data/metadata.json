@@ -1,0 +1,24 @@
+{
+  "season": "2015/16",
+  "league": "Premier League",
+  "attribution": "2015/16 Premier League, StatsBomb VAEP + EA FC 24 wages",
+  "sourceRepository": "https://github.com/FaiyazEnayet/efficient-frontier-fc",
+  "sourceCommit": "f1abe1e5ff3fde0c75e78ce3eab6dcbb2dd7f8ca",
+  "sourcePath": "runs/live/baseline_ratings_premier_league_v1.json",
+  "sourceSha256": "bfdcd4c8d0fb88eac7477813ef7f3ecf036fd48420e84d21dd96bf287861cdd6",
+  "budget": 300000,
+  "currency": "EUR",
+  "quota": {
+    "GK": 1,
+    "DEF": 4,
+    "MID": 4,
+    "FWD": 2
+  },
+  "budgetReason": "Lowest published EPL optimizer cap (EUR 300,000/week); applied to this XI game.",
+  "frontierMethod": "Exact Pareto dynamic programming for 4–4–2, maximizing summed VAEP/90 under weekly wage caps. Same objective as repo MILP; recomputed for XI, not the published 23-player frontier.",
+  "limitations": "Historical wage-matched subset only. EA FC 24 wages are cross-era proxies, not 2015/16 contracts. Summed player VAEP/90 is a model score, not a match-result forecast. No tactical interactions or uncertainty adjustment.",
+  "playerCount": 179,
+  "minimumXiWage": 16250.0,
+  "scoreUnit": "summed VAEP/90",
+  "statsbombUrl": "https://statsbomb.com/what-we-do/hub/free-data/"
+}
