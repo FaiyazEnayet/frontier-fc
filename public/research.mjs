@@ -75,6 +75,16 @@ function renderMarket(players, chosen, position) {
     dot.append(svg('title', {}, `${player.name} · ${player.position} · ${money(player.weeklyWage)} · ${score(player.vaep)} VAEP/90`))
     target.append(dot)
   }
+  $('market-rows').replaceChildren(...visible.map(player => {
+    const row = node('tr')
+    const heading = node('th', player.name)
+    heading.scope = 'row'
+    const club = node('small', player.club)
+    heading.append(club)
+    row.append(heading, node('td', player.position), node('td', money(player.weeklyWage)),
+      node('td', score(player.vaep)), node('td', selected.has(player.id) ? 'Selected' : '—'))
+    return row
+  }))
   const count = visible.filter(player => selected.has(player.id)).length
   $('market-summary').textContent = `${visible.length} players shown · ${count} selected in the optimal XI`
   target.querySelector('title').textContent = `${position === 'All' ? 'All positions' : position}. ${$('market-summary').textContent}. Weekly wage versus VAEP per 90.`
@@ -95,7 +105,8 @@ function renderXI(optimum, cap, players) {
     const marker = node('span', player.position)
     marker.className = 'position'
     heading.scope = 'row'
-    heading.append(marker, document.createTextNode(player.name))
+    heading.append(marker, document.createTextNode(player.name), node('small', player.club))
+    row.dataset.playerId = player.id
     row.append(heading, node('td', money(player.weeklyWage)), node('td', score(player.vaep)))
     return row
   }))

@@ -25,6 +25,8 @@ The draft room shows open positions, weekly spending, remaining budget, and summ
 
 Frontier Lab opens without sign-in. Use the wage slider or a preset to inspect the optimal XI at that cap. The market scatterplot shows weekly wage against VAEP/90 by position. The draft and Lab use the same exported player and frontier data.
 
+[Static Frontier Lab preview](docs/frontier-preview.png) · [Draft room screenshot](docs/draft-review.png)
+
 ## Evaluation
 
 2015/16 Premier League, StatsBomb VAEP + EA FC 24 wages. The wage-matched pool contains 179 players, and the exact frontier has 188 attainable points.

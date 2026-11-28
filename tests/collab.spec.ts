@@ -5,6 +5,24 @@ test.setTimeout(120_000)
 test('two distinct managers see live picks, exact XI, lock and unlock', async ({ users }) => {
   const [alice,bob]=await users(2)
   expect(alice.email).not.toBe(bob.email)
+  let rejectNextPick = false
+  await alice.page.routeWebSocket(/\/ws\//, socket => {
+    const server = socket.connectToServer()
+    socket.onMessage(message => {
+      if (rejectNextPick && typeof message === 'string') {
+        const frame = JSON.parse(message)
+        if (frame.type === 'core.put' && frame.payload.collection === 'squads') {
+          rejectNextPick = false
+          const ids = frame.payload.data.playerIds
+          // Exercise a real server rejection while the UI submits a legal next pick.
+          frame.payload.data.playerIds = [ids[0], ids[0]]
+          server.send(JSON.stringify(frame))
+          return
+        }
+      }
+      server.send(message)
+    })
+  })
   await Promise.all([alice.page.goto('/'),bob.page.goto('/')])
   await expect(alice.page.getByText('Live sync',{exact:true})).toBeVisible()
   await expect(bob.page.getByText('Live sync',{exact:true})).toBeVisible()
@@ -24,6 +42,17 @@ test('two distinct managers see live picks, exact XI, lock and unlock', async ({
       if(i===0) {
         const rival=bob.page.locator('.leaderboard li').filter({hasText:alice.name})
         await expect(rival).toContainText(p.vaep.toFixed(3))
+        await expect(rival).toContainText('1/11')
+        await bob.page.getByRole('button', { name: `Inspect ${alice.name} squad` }).click()
+        await expect(bob.page.getByRole('dialog')).toContainText(p.name)
+        await bob.page.keyboard.press('Escape')
+        await expect(bob.page.getByRole('dialog')).not.toBeVisible()
+        const next = players.find(player => player.id === ids[1])!
+        await page.getByRole('textbox', { name: 'Search players' }).fill(next.name)
+        rejectNextPick = true
+        await page.getByRole('button', { name: `Pick ${next.name}`, exact: true }).click()
+        await expect(page.getByRole('status')).toContainText('Not saved')
+        await expect(page.getByTestId('squad-point')).toHaveAttribute('data-wage', String(p.weeklyWage))
         await expect(rival).toContainText('1/11')
       }
     }

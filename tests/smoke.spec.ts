@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { frontier } from '../src/lib/engine'
 test('signed-out draft exposes historical data and chart', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByRole('heading', { name: /Build a team/ })).toBeVisible()
@@ -8,6 +9,18 @@ test('signed-out draft exposes historical data and chart', async ({ page }) => {
   await expect(page.getByRole('table')).toContainText('VAEP/90')
   await page.getByRole('button', { name: /^Pick / }).first().click()
   await expect(page.getByRole('status')).toContainText('Sign in with GitHub to draft')
+  const practice = page.getByRole('button', { name: /Improve this XI/ })
+  await practice.focus()
+  await practice.press('Enter')
+  const point = page.getByTestId('squad-point')
+  await expect(point).toHaveAttribute('data-wage', String(frontier[0].wage))
+  const initial = Number(await point.getAttribute('data-vaep'))
+  await expect(page.getByText('Practice XI · changes stay in this tab')).toBeVisible()
+  await page.getByRole('button', { name: 'Apply swap' }).click()
+  await expect.poll(async () => Number(await point.getAttribute('data-vaep'))).toBeGreaterThan(initial)
+  await expect(page.getByRole('status')).toContainText('Swap applied to your practice XI')
+  await page.getByRole('button', { name: /Exit practice/ }).click()
+  await expect(point).toHaveAttribute('data-wage', '0')
 })
 test('small screen preserves player market and chart without horizontal overflow', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })

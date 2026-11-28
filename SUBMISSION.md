@@ -4,6 +4,22 @@
 
 **Deployment status:** LIVE at `https://frontier-fc.app.space`, upgrade verified live 2026-11-27 20:50-20:53 ET. App ID `app_01M8FVRTTEM4FETFKS2V8PYMR2`, name `frontier-fc`, GitHub source `faiyazenayet/frontier-fc`. Live release `rel_01M8FX9Q7MKMWB7NR7J1PQQ46H` (fourth deploy, 20:46 ET), the dashboard and draft review upgrade (Frontier Lab, one-click swaps, two benchmarks, minimum-completion guard). The live build is byte-identical to the verified GitHub revision `40413322`. The owner's locked XI is stored in the live room and served to a second signed-in account.
 
+## Dashboard review verification
+
+- Branch: `review/frontier-draft-lab`. GitHub base: `40413322fad06dd98a6cf8e08c996bac36c5b263`. Tested implementation: `b01a81dd1613f839bc05b539c677249c7deeda47`.
+- Checked the public draft in Chromium. The public Lab HTML, JavaScript and CSS match the GitHub base revision. The DeepSpace release ledger identifies release `rel_01M8FX9Q7MKMWB7NR7J1PQQ46H` with a dirty source worktree and no recorded commit OID, so the match is limited to those Lab files.
+- Local checks passed: 18 Node rule tests, one Python exporter test, TypeScript type-check, production build, and all 10 Playwright tests. The Worker and checked-in player and frontier exports are unchanged from the base.
+- Two distinct signed-in Chromium contexts used the local DeepSpace Worker. The second context saw a confirmed pick without refreshing and opened the rival XI. A deliberately invalid test write was rejected by the Worker and the last confirmed XI remained visible. Lock, unlock, reload persistence and illegal-pick feedback also passed.
+- The signed-out checks exercised the practice swap, budget controls, position filter and readable scatterplot data. The Lab matched exported player IDs at every attainable cap and one euro below each step after the first. Checked keyboard focus and controls, the reduced-motion setting, contrast for key text and controls, and page overflow at 390 px.
+- The [draft screenshot](docs/draft-review.png), [Lab preview](docs/frontier-preview.png) and [README GIF](docs/frontier-preview.gif) come from the local production build. The GIF follows the real wage slider and shows the resulting XI and next attainable gain.
+- Pending after review: deployment and a smoke check against the deployed revision. The two-profile checks above ran on the local review build.
+
+### One-minute walkthrough
+
+1. In the shared room, make a pick and see its wage and value appear on the frontier. The two gap benchmarks appear once your XI is complete.
+2. Compare the recommended swap's wage, VAEP/90 and gap changes, then apply it. Signed-out reviewers can use **Improve this XI** to try the swap locally.
+3. Open Frontier Lab. Select **Cheapest XI**, then **Go to next step** to see the extra cap, score gain and exact exported players.
+
 ## Portal note
 
 Frontier FC turns my football squad-optimization research into a shared drafting challenge. Managers sign in, select a 4–4–2 starting XI under a €300,000 weekly wage cap, and compare their squad with an exact, formation-matched efficient frontier. A live leaderboard exposes rival squads for inspection. Locked XIs can be unlocked, and online managers appear through presence. An opportunity-cost note identifies an affordable player swap that improves the model score.

@@ -16,7 +16,7 @@
   </header>
   <main id="main">
     <section class="hero">
-      <div><p class="kicker">2015/16 PREMIER LEAGUE</p><h1>Frontier Lab</h1><p class="intro">Set a wage cap. See the best 4–4–2 you can afford, then inspect the players that make it possible.</p></div>
+      <div><p class="kicker">2015/16 PREMIER LEAGUE</p><h1>Frontier Lab</h1><p class="intro">What does a bigger weekly wage budget buy? Move the cap to see which 4–4–2 becomes affordable and how much value it adds.</p></div>
       <a class="cta" href="./">Build your own XI <span aria-hidden="true">↗</span></a>
     </section>
     <p class="source-line">2015/16 Premier League, StatsBomb VAEP + EA FC 24 wages</p>
@@ -40,16 +40,20 @@
           <p class="kicker">OPTIMAL STARTING XI</p>
           <h2 id="xi-heading">The best available 4–4–2</h2>
           <dl id="totals" class="totals" aria-live="polite"></dl>
-          <div class="table-scroll"><table aria-labelledby="xi-heading"><thead><tr><th scope="col">Player</th><th scope="col">Wage / wk</th><th scope="col">VAEP/90</th></tr></thead><tbody id="xi-rows"></tbody></table></div>
+          <div class="table-scroll"><table aria-labelledby="xi-heading"><thead><tr><th scope="col">Player / club</th><th scope="col">Wage / wk</th><th scope="col">VAEP/90</th></tr></thead><tbody id="xi-rows"></tbody></table></div>
         </article>
       </div>
       <article class="panel market" aria-labelledby="market-heading">
         <div class="market-heading"><div><p class="kicker">PLAYER MARKET</p><h2 id="market-heading">What value costs by position</h2></div><div id="positions" class="controls" aria-label="Filter by position"></div></div>
         <p id="market-summary" aria-live="polite"></p>
         <svg id="scatter" viewBox="0 0 580 270" role="img" aria-labelledby="scatter-svg-title"><title id="scatter-svg-title">Individual player wages versus VAEP per 90</title></svg>
-        <p class="footnote">Each dot is a wage-matched player. Ringed dots are selected in the optimal XI above. The table identifies the selections by name.</p>
+        <p class="footnote">Each dot is a wage-matched player. Ringed dots are selected in the optimal XI above. </p>
+        <details class="market-data">
+          <summary>Read player market data</summary>
+          <div class="table-scroll"><table aria-label="Filtered market data"><thead><tr><th scope="col">Player / club</th><th scope="col">Position</th><th scope="col">Wage / wk</th><th scope="col">VAEP/90</th><th scope="col">Optimal XI</th></tr></thead><tbody id="market-rows"></tbody></table></div>
+        </details>
       </article>
-      <footer><p id="coverage"></p><p id="limitations"></p><p><a id="source-link">Pinned research snapshot</a> · <a href="./data/players.json">Player export</a> · <a href="./data/frontier.json">Frontier export</a></p></footer>
+      <footer><h2>Data and method</h2><p id="coverage"></p><p>Exact Pareto dynamic programming finds the highest sum of player VAEP/90 under the cap with one goalkeeper, four defenders, four midfielders and two forwards. VAEP estimates how actions change the chances of scoring and conceding. Each player’s rating is expressed per 90 minutes.</p><p id="limitations"></p><p><a id="source-link">Pinned research snapshot</a> · <a href="./data/players.json">Player export</a> · <a href="./data/frontier.json">Frontier export</a> · <a href="./data/metadata.json">Metadata</a></p><p>Faiyaz Hossain</p></footer>
     </section>
   </main>
   <script type="module" src="./research.mjs"></script>
