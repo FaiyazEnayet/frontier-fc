@@ -2,7 +2,7 @@
 
 **Owner:** Faiyaz Hossain · Stony Brook University · Eudaimonic SWE 2027 build exercise
 
-**Deployment status:** NOT DEPLOYED. No live URL has been verified. The intended first-choice address is `https://frontier-fc.app.space`; it is not a claimed working URL. If that name is unavailable, use `frontier-fc-draft`. The build is verified except for the production bundle step, which needs the server-minted app ID from `npx deepspace app init` under the owner's signed-in account.
+**Deployment status:** LIVE at `https://frontier-fc.app.space`, verified 2026-11-27 20:36 ET. App ID `app_01M8FVRTTEM4FETFKS2V8PYMR2`, name `frontier-fc`, GitHub source `faiyazenayet/frontier-fc`. Live release `rel_01M8FWN1S509HTPP0010YW1546` (third deploy, 20:34 ET). The app code is identical across all three releases. The owner's locked XI is stored in the live room and served to a second signed-in account.
 
 ## Portal note
 
@@ -12,7 +12,7 @@ DeepSpace integrations: authentication, synchronized collections (one shared roo
 
 The main product tradeoff was focusing on a single historical player pool and independent manager squads, rather than exclusive player ownership, draft turns, or multiple rooms. That keeps the game centered on allocation quality. The technical tradeoff was deriving rankings from the same squad records instead of maintaining a second leaderboard copy that could disagree with them.
 
-Agent contribution: inspected the source research and platform documentation; exported the historical pool; recomputed a formation-matched frontier; implemented the interface, collection permissions, server-side rule checks, lock/unlock, live leaderboard projection, presence and rival inspection; wrote local and browser tests; documented the deployment handoff. Live verification is pending.
+Agent contribution: inspected the source research and platform documentation; exported the historical pool; recomputed a formation-matched frontier; implemented the interface, collection permissions, server-side rule checks, lock/unlock, live leaderboard projection, presence and rival inspection; wrote local and browser tests; documented the deployment handoff. Live verification is recorded below: the deployed app was checked on the live URL on 2026-11-27, including a second signed-in account observing the owner's locked squad and the server refusing illegal squads.
 
 ## Data and method
 
@@ -47,30 +47,38 @@ Agent contribution: inspected the source research and platform documentation; ex
 
 ### Checked on the live URL
 
-**Nothing. No deployment exists from this session, and no live acceptance criterion has been marked passed.**
+All checks below were observed on `https://frontier-fc.app.space` on 2026-11-27, between 20:30 and 20:36 ET, against the deployed releases. The second account is the test account Frontier Alice; the checks used the live API and the same collection messages the browser client sends, because the verification VM's browser cannot reach the live URL.
+
+- Signed-out load: `GET /` returns HTTP 200. The shell title is "Frontier FC · 2015/16 Draft Room", the description names the weekly wage cap and the shared room, and the fallback text carries the 2015/16 Premier League, StatsBomb VAEP + EA FC 24 wages attribution. The static exports serve with exact counts: `players.json` 179 players, `frontier.json` 188 points, `metadata.json` budget 300000, quota 1 GK / 4 DEF / 4 MID / 2 FWD, season 2015/16. The exact €300,000 figure is rendered by the client from `metadata.json`, not baked into the static shell.
+- Owner's squad, observed as a second signed-in account: record `squad-AM4md7KwzovR2LwTQrhqeujLEqvBVOVg`, label "Faiyaz Enayet", locked, 11 picks, 1 GK / 4 DEF / 4 MID / 2 FWD, score 5.644, spend €299,700/week. The stored player IDs recompute against the published export to exactly 5.644 and €299,700. The XI is Kasper Schmeichel, Toby Alderweireld, Daley Blind, Carl Jenkinson, Ritchie De Laet, Riyad Mahrez, Sadio Mané, Santiago Cazorla González, Chung-Yong Lee, Andy Carroll, Erik Lamela.
+- Persistence: a fresh subscription after closing and reopening the connection returned the identical record, and the same record was still served at 20:36 ET after the 20:34 ET redeploy. The squad survives reconnects and redeploys.
+- Frontier gap: the best full XI costing no more than €299,700 scores 5.931, so the gap is 0.287. The shown swap (Erik Lamela out, Gerard Deulofeu Lázaro in) gains +0.084 VAEP/90 and lands at €290,700, within cap; both are forwards, so the formation holds. Verified from the export: Lamela 0.458 VAEP/90 at €34,000/week, Deulofeu 0.542 at €25,000/week.
+- Two accounts: Frontier Alice signed in, subscribed to the same squads collection, and received the owner's locked squad in the initial snapshot with no refresh. Presence listed the owner online (joined 20:25 ET). Alice had not drafted when the owner took his screenshot, which is why his board showed only his row at that time.
+- Server refusals, driven as Alice through the same put messages the browser sends: a legal XI was accepted; a second goalkeeper was refused ("GK is full: 4-4-2 allows 1 GK. Remove a player in that position first."); a single over-budget pick (Kevin De Bruyne, €350,000/week) was refused ("Over budget by €50,000/week. Remove a player first."); locking the legal XI was accepted; editing while locked was refused ("Your squad is locked. Unlock it before editing."); unlocking was accepted; clearing the XI was accepted. After each refusal the saved squad was unchanged.
+- Test cleanup: Alice's squad was cleared to 0 picks. Her empty record remains in the collection because member accounts cannot delete squad records ("DELETE DENIED: role=member, collection=squads"); it shows on the board as a 0/11 "In progress" row. The project's own acceptance spec leaves the same empty-record state after its cleanup step.
+- Releases: #1 at 20:20 ET (first deploy, worktree dirty because the app ID was not yet committed), #2 at 20:22 ET (clean tree, records the commit), #3 at 20:34 ET (worktree dirty only because of the untracked live-test config, which is not part of the app bundle). The app code is identical across all three; the working tree is clean apart from that one untracked test file.
+- Note: the drafting-gap warning (Bamford + Courtois €288,000 together, cheapest XI keeping both €300,700, €700 over cap) was added by the owner after the 20:21 deploy and is NOT in the live build. Its numbers were verified against the live data and are exact, but the warning itself is not deployed.
 
 ### Not checked
 
-- Production build (vite bundle step): blocked on the server-minted app ID; see below.
-- Live signed-out load, OAuth sign-in, saved picks, server mutation refusals, lock/unlock persistence, frontier rendering or movement in a browser.
-- Two distinct signed-in users observing updates without refresh; presence accuracy.
-- Desktop/mobile visual rendering, keyboard operation and browser-console errors.
-- Actual Worker startup against a live Durable Object.
+- Chart rendering in a browser, the rival dialog opening, the mobile layout near 390px, and browser console errors. These are not observable from the verification VM, whose browser cannot reach the live URL; the data the chart draws from (179 players, 188 frontier points, the stored squads) is verified above, but the visual render needs the owner's screen.
+- Whether the owner saw Frontier Alice's row appear on his board while she drafted during the validation window (20:33:44-20:33:50 ET). Her record changes were broadcast to every subscriber of the collection, including his client, but the visual confirmation on his screen was not captured.
+- The new drafting-gap warning needs a redeploy before it is live; see the note in the live record above.
 
-### What still blocks the build and deploy
+### Deploy record
 
-The production build stops at the app-ID gate: `wrangler.toml` holds the unset `__APP_ID__` placeholder, and the DeepSpace build plugin refuses to bundle without a valid server-minted ID. The ID is minted by `npx deepspace app init`, which needs the owner's signed-in DeepSpace account; no login has been performed from this environment. The earlier environment blockers are resolved here: the npm registry is reachable, dependencies install, and the CLI scaffold runs. The GitHub repository exists and is empty, ready for the push that must precede the first deployment. No login, account registration, app-name claim, or deployment has occurred.
+The build and deploy are done. The owner signed into DeepSpace with Google, then authorized the CLI sign-in from his phone at 20:19 ET. `npx deepspace app init` minted app ID `app_01M8FVRTTEM4FETFKS2V8PYMR2` and registered the name `frontier-fc` to his account. The production build (tsc + vite, worker and client) passes, and three deploys have succeeded: 20:20, 20:22, and 20:34 ET. The live release is `rel_01M8FWN1S509HTPP0010YW1546`. GitHub (`faiyazenayet/frontier-fc`) is the canonical source; the app ID commit is pushed and the release records it. The Durable Object rooms are live: the shared room record and the owner's squad record are served from the production Worker.
 
 ## Scope cuts
 
-None of the three optional requested features has been removed from the source: presence, unlock-after-lock and live leaderboard updates are implemented but unverified. No turn-based or exclusive-player draft, multiple rooms, match simulator, or current-season feed was added.
+None of the three optional requested features has been removed from the source. Presence, unlock-after-lock, and live leaderboard updates are implemented and verified at the data layer on the live URL (presence lists the owner online; lock and unlock round-tripped through the server; squad changes broadcast to all subscribers). The visual board update on a second screen was not captured; see "Not checked". No turn-based or exclusive-player draft, multiple rooms, match simulator, or current-season feed was added.
 
 ## First owner verification
 
-After deployment, open the live URL in two **separate browser profiles** with two different accounts. Make a pick in the first and confirm its score and squad appear in the second without refresh. Two ordinary tabs in one browser profile share the same login and do not test two users.
+Done by the owner on the live URL: signed in with GitHub, drafted a complete XI, and locked it (11/11, 4-4-2, score 5.644, spend €299,700/week, ranked #1 in the room). The stored squad was verified independently against the published export, and a second signed-in account observed it with no refresh.
 
-Then complete an XI, attempt a second goalkeeper and an over-budget player, lock/unlock, reload, and compare the moving chart point and totals. Check the mobile layout and browser console. The browser suites in `tests/` cover these flows but still need to run against real services.
+Still for the owner to confirm on his own screen: the frontier chart rendering and the moving squad point, the rival dialog opening from the leaderboard, the mobile layout near 390px, and a clean browser console. The browser suites in `tests/` cover these flows but still need to run against real services.
 
 ## Deployment and source control
 
-See `README.md` for exact PowerShell sign-in, checks and deployment commands, including the fallback app name and commands to push after I create a GitHub repository. No secrets are included. A deploy without a GitHub remote permanently chooses DeepSpace as the deployment's source authority; a later GitHub push is a code copy. If GitHub should be the canonical source, create the remote and attach it before the first deploy.
+See `README.md` for exact PowerShell sign-in, checks and deployment commands, including the fallback app name. No secrets are included. GitHub (`faiyazenayet/frontier-fc`) is the canonical source: the code, the app ID commit, and this submission note are pushed there, and each deploy records the commit it shipped. The live release is `rel_01M8FWN1S509HTPP0010YW1546` (20:34 ET, 2026-11-27). One untracked file, `tests/playwright.live.config.ts`, is intentionally not committed: it is a temporary live-verification config that reads proxy credentials from the environment at runtime.
