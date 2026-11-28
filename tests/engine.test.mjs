@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { players, frontier, meta, BUDGET, QUOTA, POSITIONS, totals, validate, pickError, frontierAt, frontierGap } from '../src/lib/engine.ts'
+import { players, frontier, meta, BUDGET, QUOTA, POSITIONS, totals, validate, pickError, cheapestCompletion, frontierAt, frontierGap } from '../src/lib/engine.ts'
 
 test('every player rating and wage exactly matches the pinned historical export', () => {
   const evidence = JSON.parse(readFileSync(new URL('../data/budget-evidence.json', import.meta.url)))
@@ -55,6 +55,26 @@ test('a twelfth player is blocked',()=>assert.match(validate(players.slice(0,12)
 test('incomplete squads cannot lock',()=>assert.match(validate([],true),/Complete your XI/))
 test('locked squads cannot be edited',()=>assert.match(pickError([],players[0].id,true),/Unlock/))
 test('a selected player cannot be picked again',()=>assert.match(pickError([players[0].id],players[0].id,false),/already in/))
+test('the Bamford and Courtois pair cannot both be picked',()=>{
+  const courtois=players.find(p=>p.name==='Thibaut Courtois').id
+  const bamford=players.find(p=>p.name==='Patrick Bamford').id
+  assert.equal(cheapestCompletion([courtois,bamford]),300700)
+  assert.match(validate([courtois,bamford]),/cheapest completion costs €300,700\/week/)
+  for (const [first,second] of [[courtois,bamford],[bamford,courtois]]) {
+    const error=pickError([first],second,false)
+    assert.match(error,/No legal XI can keep that pick/)
+    assert.match(error,/cheapest completion costs €300,700\/week/)
+    assert.match(error,/€700 over the €300,000 cap/)
+  }
+})
+test('every affordable first pick leaves a legal completion',()=>{
+  const cheap=players.filter(p=>p.position==='GK').sort((a,b)=>a.weeklyWage-b.weeklyWage)[0]
+  assert.equal(pickError([],cheap.id,false),null)
+  for (const p of players.filter(p=>p.weeklyWage<=BUDGET)) assert.equal(pickError([],p.id,false),null)
+})
+test('cheapest completion of an empty squad is the minimum feasible XI',()=>{
+  assert.equal(cheapestCompletion([]),meta.minimumXiWage)
+})
 test('totals and remaining wage update exactly after picks and removals',()=>{
   const [a,b]=players;const t=totals([a.id,b.id])
   assert.equal(t.wage,a.weeklyWage+b.weeklyWage);assert.equal(t.vaep,a.vaep+b.vaep)

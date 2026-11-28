@@ -13,6 +13,20 @@ export const POSITIONS = Object.keys(QUOTA) as Position[]
 export const ROOM_ID = 'premier-league-2015-16'
 const byId = new Map(players.map(p => [p.id, p]))
 export const playerById = (id: string) => byId.get(id)
+const byPosition = new Map<Position, Player[]>(POSITIONS.map(pos => [pos, players.filter(p => p.position === pos).sort((a, b) => a.weeklyWage - b.weeklyWage)]))
+export function cheapestCompletion(ids: readonly string[]): number {
+  const picked = new Set(ids)
+  const t = totals(ids)
+  let cost = t.wage
+  for (const pos of POSITIONS) {
+    const need = QUOTA[pos] - t.counts[pos]
+    if (need <= 0) continue
+    const fill = byPosition.get(pos)!.filter(p => !picked.has(p.id)).slice(0, need)
+    if (fill.length < need) return Infinity
+    cost += fill.reduce((sum, p) => sum + p.weeklyWage, 0)
+  }
+  return cost
+}
 export function totals(ids: readonly string[]) {
   const counts: Record<Position, number> = { GK: 0, DEF: 0, MID: 0, FWD: 0 }
   let wage = 0, vaep = 0
@@ -26,6 +40,10 @@ export function validate(ids: unknown, locked = false): string | null {
   const t = totals(ids)
   for (const pos of POSITIONS) if (t.counts[pos] > QUOTA[pos]) return `${pos} is full: 4–4–2 allows ${QUOTA[pos]} ${pos}. Remove a player in that position first.`
   if (t.wage > BUDGET) return `Over budget by €${(t.wage - BUDGET).toLocaleString('en-US')}/week. Remove a player first.`
+  if (ids.length < 11) {
+    const cheapest = cheapestCompletion(ids)
+    if (cheapest > BUDGET) return `No legal XI can keep that pick: the cheapest completion costs €${cheapest.toLocaleString('en-US')}/week, €${(cheapest - BUDGET).toLocaleString('en-US')} over the €${BUDGET.toLocaleString('en-US')} cap.`
+  }
   if (locked && ids.length !== 11) return 'Complete your XI (1 GK, 4 DEF, 4 MID, 2 FWD) before locking.'
   return null
 }
