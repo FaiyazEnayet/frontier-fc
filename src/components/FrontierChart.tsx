@@ -8,6 +8,8 @@ export function FrontierChart({ ids, rivals, userId }: { ids: string[]; rivals: 
   for (const p of frontier.slice(1)) curve += ` H ${x(p.wage)} V ${y(p.vaep)}`
   curve += ` H ${x(BUDGET)}`
   const gap = frontierGap(ids), benchmark = frontierAt(t.wage)
+  const capBenchmark = frontier.at(-1)!
+  const capGap = gap === null ? null : Math.max(0, capBenchmark.vaep - t.vaep)
   return <section className="panel chart-panel" aria-labelledby="frontier-title">
     <div className="panel-head"><div><span className="eyebrow">THE EFFICIENCY TEST · 2015/16</span><h2 id="frontier-title">Every euro has a ceiling.</h2></div><span className="chip">Exact 4–4–2 frontier</span></div>
     <div className="chart-legend"><span><i className="legend-line"/> Best feasible XI</span><span><i className="legend-dot own"/> Your squad</span><span><i className="legend-dot rival"/> Room squads</span></div>
@@ -23,7 +25,11 @@ export function FrontierChart({ ids, rivals, userId }: { ids: string[]; rivals: 
       <circle cx={x(t.wage)} cy={y(t.vaep)} r="11" fill="#d6f77b" opacity=".35"/>
       <circle data-testid="squad-point" data-wage={t.wage} data-vaep={t.vaep} cx={x(t.wage)} cy={y(t.vaep)} r="6" fill="#d6f77b" stroke="#102d27" strokeWidth="2"><title>Your {t.size}/11 squad: {money(t.wage)} · {t.vaep.toFixed(3)} VAEP/90</title></circle>
     </svg>
-    <div className="frontier-insight"><span className="insight-icon">↗</span><div><strong>{gap === null ? 'Build your XI to measure the gap.' : gap < 0.00001 ? 'You have reached the frontier at this spend.' : `${gap.toFixed(3)} VAEP/90 left on the table.`}</strong><p>{gap === null ? 'Your point moves with every pick. A fair frontier gap requires all eleven players.' : `The best XI costing no more than your ${money(t.wage)} earns ${benchmark!.vaep.toFixed(3)}. The gap is the price of your preferences.`}</p></div></div>
+    <div className="frontier-insight"><span className="insight-icon">↗</span><div><strong>{gap === null ? 'Build your XI to measure the gap.' : gap < 0.00001 ? 'You have reached the frontier at this spend.' : `${gap.toFixed(3)} VAEP/90 left on the table.`}</strong><p>{gap === null ? 'Your point moves with every pick. A fair frontier gap requires all eleven players.' : `The best XI costing no more than your ${money(t.wage)} earns ${benchmark!.vaep.toFixed(3)}. The gap compares squads at your current spend.`}</p></div></div>
+    {capGap !== null && <dl className="chart-comparison">
+      <div><dt>Gap at your spend</dt><dd>{gap!.toFixed(3)} VAEP/90</dd></div>
+      <div><dt>Gap at full cap</dt><dd>{capGap.toFixed(3)} VAEP/90</dd></div>
+    </dl>}
     <p className="fine-print">Exact Pareto dynamic programming · steps are attainable XIs, not interpolated promises · wage-matched historical pool only.</p>
   </section>
 }

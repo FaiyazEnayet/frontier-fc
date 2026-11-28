@@ -2,13 +2,13 @@
 
 **Owner:** Faiyaz Hossain · Stony Brook University · Eudaimonic SWE 2027 build exercise
 
-**Deployment status:** LIVE at `https://frontier-fc.app.space`, verified 2026-11-27 20:36 ET. App ID `app_01M8FVRTTEM4FETFKS2V8PYMR2`, name `frontier-fc`, GitHub source `faiyazenayet/frontier-fc`. Live release `rel_01M8FWN1S509HTPP0010YW1546` (third deploy, 20:34 ET). The app code is identical across all three releases. The owner's locked XI is stored in the live room and served to a second signed-in account.
+**Deployment status:** LIVE at `https://frontier-fc.app.space`, verified 2026-11-27 20:36 ET. App ID `app_01M8FVRTTEM4FETFKS2V8PYMR2`, name `frontier-fc`, GitHub source `faiyazenayet/frontier-fc`. Live release `rel_01M8FWN1S509HTPP0010YW1546` (third deploy, 20:34 ET). The app code is identical across all three releases. The owner's locked XI is stored in the live room and served to a second signed-in account. The dashboard and draft review upgrade in this revision (Frontier Lab, one-click swaps, two benchmarks) is verified locally and pushed to GitHub; it still needs release and live verification before it is live.
 
 ## Portal note
 
 Frontier FC turns my football squad-optimization research into a shared drafting challenge. Managers sign in, select a 4–4–2 starting XI under a €300,000 weekly wage cap, and compare their squad with an exact, formation-matched efficient frontier. A live leaderboard exposes rival squads for inspection. Locked XIs can be unlocked, and online managers appear through presence. An opportunity-cost note identifies an affordable player swap that improves the model score.
 
-DeepSpace integrations: authentication, synchronized collections (one shared room and per-manager squads; the leaderboard is a live projection of those squad records), and presence. No payments, AI chat, image generation, or external integration calls are used.
+DeepSpace integrations: authentication, synchronized collections (one shared room and per-manager squads; the leaderboard is a live projection of those squad records), and presence. No payments, AI chat, image generation, or external integration calls are used. A signed-out Frontier Lab lets reviewers explore the exact frontier without signing in, stepping between attainable budget points and inspecting each optimal XI on a wage-versus-VAEP scatterplot. A complete XI shows two benchmarks, the gap at the current spend and the gap at the full €300,000 cap, and the recommended swap can be applied in one click.
 
 The main product tradeoff was focusing on a single historical player pool and independent manager squads, rather than exclusive player ownership, draft turns, or multiple rooms. That keeps the game centered on allocation quality. The technical tradeoff was deriving rankings from the same squad records instead of maintaining a second leaderboard copy that could disagree with them.
 
@@ -32,7 +32,20 @@ Agent contribution: inspected the source research and platform documentation; ex
 
 ## Verification: exact record
 
-### Checked locally
+### Checked in the dashboard and draft review
+
+- Reviewed public GitHub at `225502a`, including its registered app ID, locked dependency tree and minimum-completion guard (the fix that refuses picks leaving no legal XI).
+- `npm test`: **18 passed, 0 failed** (the 18 rule tests, including the three minimum-completion tests). `python scripts/test-export.py`: **1 passed**.
+- `npm run type-check` (`tsc --noEmit`): **clean, no errors**. `npm run build` (tsc + vite): **clean**; the production bundle includes `research.html`, `research.mjs`, `research.css` and the data exports.
+- Browser suite `tests/research.spec.ts`: **2 passed, 0 failed** in a real browser against a local static server: the wage benchmarks reveal attainable XIs and keep market selections in sync, and the dashboard charts fit on a 390px screen.
+- Data files unchanged: `players.json`, `frontier.json`, `metadata.json` byte-identical to the pre-review baseline.
+- Frontier Lab files present and wired: `public/research.html`, `research.mjs`, `research.css`, `FrontierChart.tsx`, `StaticPreview.tsx`, and the Frontier Lab link in the draft-room navigation.
+- One-click recommended swap ("Apply swap") and the two benchmarks ("Gap at your spend" and "Gap at full cap") present in the draft page and chart.
+- Server input hardening in `worker.ts`: corrupt stored squad JSON is refused with a clear recovery message, and the lock state is read strictly.
+- README animation: `docs/frontier-preview.gif` (3 frames, 920x488) is referenced by the README. All three frames were checked against the exports: cheapest XI €16,250 / 3.844, middle frontier point €131,700 / 5.416, best XI at the cap €299,700 / 5.931; the highest-VAEP pick per position shown in each frame matches the XI at that point.
+- The review environment could not open a browser session against the live URL, so live checks for this revision remain pending; see below.
+
+### Checked in the earlier implementation environment
 
 - Node v24.22.1; npm 11.21.3; DeepSpace CLI 0.44.2. The npm registry is reachable from the build environment.
 - `npm install`: **351 packages installed clean**. The install scripts for esbuild and workerd were approved so their platform binaries install.
@@ -57,13 +70,13 @@ All checks below were observed on `https://frontier-fc.app.space` on 2026-11-27,
 - Server refusals, driven as Alice through the same put messages the browser sends: a legal XI was accepted; a second goalkeeper was refused ("GK is full: 4-4-2 allows 1 GK. Remove a player in that position first."); a single over-budget pick (Kevin De Bruyne, €350,000/week) was refused ("Over budget by €50,000/week. Remove a player first."); locking the legal XI was accepted; editing while locked was refused ("Your squad is locked. Unlock it before editing."); unlocking was accepted; clearing the XI was accepted. After each refusal the saved squad was unchanged.
 - Test cleanup: Alice's squad was cleared to 0 picks. Her empty record remains in the collection because member accounts cannot delete squad records ("DELETE DENIED: role=member, collection=squads"); it shows on the board as a 0/11 "In progress" row. The project's own acceptance spec leaves the same empty-record state after its cleanup step.
 - Releases: #1 at 20:20 ET (first deploy, worktree dirty because the app ID was not yet committed), #2 at 20:22 ET (clean tree, records the commit), #3 at 20:34 ET (worktree dirty only because of the untracked live-test config, which is not part of the app bundle). The app code is identical across all three; the working tree is clean apart from that one untracked test file.
-- Note: the drafting-gap warning (Bamford + Courtois €288,000 together, cheapest XI keeping both €300,700, €700 over cap) was added by the owner after the 20:21 deploy and is NOT in the live build. Its numbers were verified against the live data and are exact, but the warning itself is not deployed.
+- Note: the drafting-gap warning (Bamford + Courtois €288,000 together, cheapest XI keeping both €300,700, €700 over cap) was superseded by the minimum-completion guard: the server and client now refuse any pick that leaves no legal XI. The guard is live in release #3 (20:34 ET). Its numbers were verified against the live data and are exact.
 
 ### Not checked
 
 - Chart rendering in a browser, the rival dialog opening, the mobile layout near 390px, and browser console errors. These are not observable from the verification VM, whose browser cannot reach the live URL; the data the chart draws from (179 players, 188 frontier points, the stored squads) is verified above, but the visual render needs the owner's screen.
 - Whether the owner saw Frontier Alice's row appear on his board while she drafted during the validation window (20:33:44-20:33:50 ET). Her record changes were broadcast to every subscriber of the collection, including his client, but the visual confirmation on his screen was not captured.
-- The new drafting-gap warning needs a redeploy before it is live; see the note in the live record above.
+- Live checks for the dashboard and draft review upgrade (Frontier Lab, one-click swaps, two benchmarks) still need a deploy and live verification; see the review section above.
 
 ### Deploy record
 
@@ -81,4 +94,4 @@ Still for the owner to confirm on his own screen: the frontier chart rendering a
 
 ## Deployment and source control
 
-See `README.md` for exact PowerShell sign-in, checks and deployment commands, including the fallback app name. No secrets are included. GitHub (`faiyazenayet/frontier-fc`) is the canonical source: the code, the app ID commit, and this submission note are pushed there, and each deploy records the commit it shipped. The live release is `rel_01M8FWN1S509HTPP0010YW1546` (20:34 ET, 2026-11-27). One untracked file, `tests/playwright.live.config.ts`, is intentionally not committed: it is a temporary live-verification config that reads proxy credentials from the environment at runtime.
+See `README.md` for exact PowerShell sign-in, checks and deployment commands, for the existing registered app. No secrets are included. GitHub (`faiyazenayet/frontier-fc`) is the canonical source: the code, the app ID commit, and this submission note are pushed there, and each deploy records the commit it shipped. The live release is `rel_01M8FWN1S509HTPP0010YW1546` (20:34 ET, 2026-11-27). The GitHub Actions workflow (`.github/workflows/checks.yml`) is not yet in the repository: the push tool cannot carry workflow files, so it will be added through the GitHub web editor. It is not needed for the deploy. One untracked file, `tests/playwright.live.config.ts`, is intentionally not committed: it is a temporary live-verification config that reads proxy credentials from the environment at runtime.

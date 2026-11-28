@@ -58,8 +58,15 @@ export class AppRecordRoom extends RecordRoom<Env> {
       previous = this.sql.exec('SELECT * FROM c_squads WHERE _row_id = ?', p.recordId).toArray()[0]
     } catch { return refuse('The room could not save that pick. Try again.') }
     if (previous && previous.col_userid !== actor.userId) return refuse('You can only edit your own squad.')
-    const ids = p.data.playerIds ?? (previous ? JSON.parse(String(previous.col_playerids)) : [])
-    const locked = p.data.locked ?? previous?.col_locked ?? false
+    let ids: unknown = p.data.playerIds
+    if (ids === undefined) {
+      try {
+        ids = previous ? JSON.parse(String(previous.col_playerids)) : []
+      } catch {
+        return refuse('The saved squad could not be read. Clear your XI and try again.')
+      }
+    }
+    const locked = p.data.locked === undefined ? (previous?.col_locked ?? false) : p.data.locked
     if (![true, false, 0, 1].includes(locked as boolean)) return refuse('Invalid lock state.')
     if ((p.data.roomId ?? previous?.col_roomid) !== ROOM_ID) return refuse('Use the shared 2015/16 draft room.')
     if (p.data.userId !== undefined && p.data.userId !== actor.userId) return refuse('Squad ownership comes from your signed-in account.')

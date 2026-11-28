@@ -4,92 +4,61 @@
 
 Historical scope: **2015/16 Premier League, StatsBomb VAEP + EA FC 24 wages**. The wages are modern game-data proxies, not historical contracts.
 
+<p align="center">
+  <a href="https://frontier-fc.app.space/">Play Frontier FC</a> ·
+  <a href="public/research.html">Dashboard source</a> ·
+  <a href="SUBMISSION.md">Data and verification</a>
+</p>
+
+## Explore the research dashboard
+
+![Three benchmark XIs from the 2015/16 Premier League frontier](docs/frontier-preview.gif)
+
+The animation replays three points from the committed frontier export. The interactive dashboard also shows a player-level wage/value scatterplot.
+
+Open [Frontier Lab](https://frontier-fc.app.space/research.html) after deploying this revision. The dashboard reads the same versioned JSON exports as the draft. Move the wage cap to inspect an attainable 4–4–2 and filter the player market to see which picks the optimizer made at that cap. The optimizer may leave headroom at any cap between two attainable frontier steps.
+
 ## Current status
 
-Verified in this environment (Node v24.22.1, npm 11.21.3, DeepSpace CLI 0.44.2): dependencies install clean, `npm test` passes 15/15, the export test passes, and `npm run type-check` is clean. The production build stops at the DeepSpace app-ID gate: `wrangler.toml` still holds the unset `__APP_ID__` placeholder, and the ID is minted by `npx deepspace app init` under the owner's signed-in account. **Not deployed and not browser-tested yet.** `SUBMISSION.md` records the exact checks and limitations. Do not submit an intended URL as a verified deployment.
+The owner reports a deployment at [frontier-fc.app.space](https://frontier-fc.app.space/). The reviewed GitHub revision `225502a` includes the registered app ID and rejects picks that leave too little money to finish an XI. The dashboard and draft improvements in this revision require a separate release. See [SUBMISSION.md](SUBMISSION.md) for verified checks and pending live checks.
 
-## Sign in, check and deploy with PowerShell
+## Run the checks
 
-Use Node 24 and npm 11.6 or later. From a terminal on your computer:
-
-```powershell
-Set-Location C:\workspace\frontier-fc
-node --version
-npm --version
-npx -y skills@latest add deepdotspace/deepspace-skill -y
-npm install
-npx deepspace auth whoami --json
-# If signed out, run this and complete the GitHub browser OAuth yourself:
-npx deepspace auth login
-npx deepspace auth whoami --json
-```
-
-Check that `whoami` identifies your account **before** any app registration, development server, test-runner or deployment command. Never paste a password or credentials into project files. The project intentionally contains the scaffold's unset `__APP_ID__`; let DeepSpace register and populate it under your account.
-
-Inspect the platform catalogs. No paid/external integrations are needed:
+Use Node 24, npm 11.6 or later, and Python 3.12. From the checkout:
 
 ```powershell
-npx deepspace add --list
-npx deepspace integrations list
-npx deepspace app init --json
+npm ci
 npm test
 python scripts/test-export.py
 npm run type-check
 npm run build
+```
+
+For sign-in and real-time testing, use two separate usable DeepSpace test accounts in a development environment. The test accounts' squads are modified during the tests.
+
+```powershell
+npx deepspace auth whoami --json
 npx deepspace test accounts list --usable
 npx deepspace test run
 npx deepspace test run all
 ```
 
-For the two-user suite, use two existing usable DeepSpace test accounts. If fewer are available, follow `npx deepspace test accounts create --help` to provision the shortfall using private local credentials. Do not commit passwords or test-account files. Test specs modify only their own test managers' squads and clear them afterward. Run them in a development app, not with a real manager's account.
+## Release from the owner's checkout
 
-After all checks pass:
+1. Confirm the selected GitHub remote points to `FaiyazEnayet/frontier-fc` and the checked-in app ID matches the existing registered app.
+2. Confirm `npx deepspace auth whoami --json` identifies the owner. If signed out, run `npx deepspace auth login` and complete browser OAuth.
+3. Commit the reviewed changes and run `npx deepspace deploy` from the intended checkout.
+4. Check the returned URL and complete the live acceptance checklist in [SUBMISSION.md](SUBMISSION.md).
 
-```powershell
-git add .
-git commit -m "Verify Frontier FC for deployment"
-npx deepspace deploy
-```
-
-If there are no new changes, Git will report nothing to commit; continue to deploy. Follow any specific machine-readable action returned by the CLI. Do not invent an app ID, change account ownership, or reset an existing app identity to work around a refusal.
-
-The requested name is `frontier-fc`. If the deploy explicitly reports that the name is already taken by someone else:
+Verify the signed-out page, public exports and dashboard in the deployed environment:
 
 ```powershell
-node scripts/rename-app.mjs frontier-fc-draft
-git add wrangler.toml
-git commit -m "Use frontier-fc-draft deployment name"
-npx deepspace deploy
-```
-
-Use **the actual URL returned by deploy**, then complete the live checklist in `SUBMISSION.md`. Do not assume either name is available. Update `SUBMISSION.md` with that URL and exactly what passed before submitting it to the portal.
-
-Optional automated checks against the actual deployed URL:
-
-```powershell
-$env:FRONTIER_LIVE_URL = 'https://frontier-fc.app.space' # replace with deploy's actual URL
-npx playwright test --config tests/playwright.config.ts
+$env:FRONTIER_LIVE_URL = 'https://frontier-fc.app.space'
+npx playwright test smoke.spec.ts api.spec.ts research.spec.ts --config tests/playwright.config.ts
 Remove-Item Env:FRONTIER_LIVE_URL
-npx deepspace releases
-npx deepspace activity
-npx deepspace app usage
-# Separate terminal while checking the app:
-npx deepspace logs --follow --json
 ```
 
-## Push to the GitHub repository
-
-The repository already exists and is empty: `https://github.com/FaiyazEnayet/frontier-fc`. It was created by the owner. This project has a local Git commit and no configured remote. Attach the remote and push to `main` before the first deployment, so GitHub is the canonical source:
-
-```powershell
-Set-Location C:\workspace\frontier-fc
-git remote add origin https://github.com/FaiyazEnayet/frontier-fc.git
-git push -u origin main
-```
-
-No GitHub repository has been created by the build.
-
-**Source authority:** first deployment from a checkout with a GitHub remote permanently selects that GitHub repository; first deployment without one permanently selects DeepSpace source. Creating/pushing a GitHub copy afterward does not change a DeepSpace-source app's authority. To choose GitHub as canonical, create and attach its remote before first deployment. No remote has been added here.
+Use two separate browser profiles and distinct accounts for the live collaboration check.
 
 ## Design and rules
 

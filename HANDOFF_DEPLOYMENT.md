@@ -1,6 +1,10 @@
 # Frontier FC: implementation and deployment handoff
 
-## Start here
+## Current owner update
+
+The owner reports Frontier FC is deployed at [frontier-fc.app.space](https://frontier-fc.app.space). Public GitHub was inspected at `225502a`, which includes the registered app ID and the minimum-completion guard. This document preserves the original predeployment handoff below. For current verification status and the source repository, use `SUBMISSION.md` and `README.md`.
+
+## Original handoff
 
 You are taking over an **unfinished deployment task**, not a verified release. Finish and deploy the existing Frontier FC project under **Faiyaz Hossain's own DeepSpace account**. Do not spend the remaining deadline inventing a replacement product. Preserve the data provenance, rules and efficient frontier, resolve the platform integration, test with real services, and inspect the deployed URL before reporting success.
 

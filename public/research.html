@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the exact 2015/16 Premier League squad frontier and the research behind Frontier FC.">
+  <link rel="icon" href="./favicon.svg">
+  <link rel="stylesheet" href="./research.css">
+  <title>Frontier Lab | Frontier FC · 2015/16</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to analysis</a>
+  <header class="top">
+    <a class="brand" href="./">FRONTIER <b>FC</b></a>
+    <nav aria-label="Main navigation"><a href="./">Draft room</a><a aria-current="page" href="./research.html">Frontier Lab</a></nav>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div><p class="kicker">2015/16 PREMIER LEAGUE</p><h1>Frontier Lab</h1><p class="intro">Set a wage cap. See the best 4–4–2 you can afford, then inspect the players that make it possible.</p></div>
+      <a class="cta" href="./">Build your own XI <span aria-hidden="true">↗</span></a>
+    </section>
+    <p class="source-line">2015/16 Premier League, StatsBomb VAEP + EA FC 24 wages</p>
+    <p id="load-status" role="status">Loading historical exports…</p>
+    <section id="analysis" hidden aria-labelledby="frontier-heading">
+      <div class="board">
+        <article class="panel frontier">
+          <p class="kicker">SQUAD OPTIMIZATION</p>
+          <h2 id="frontier-heading">What does a bigger budget buy?</h2>
+          <label class="range-label" for="cap">Weekly wage cap <output id="cap-value" for="cap"></output></label>
+          <input id="cap" type="range" aria-describedby="cap-help">
+          <p id="cap-help" class="footnote">Use the arrow keys or choose a benchmark. The line steps up only when a better XI becomes affordable.</p>
+          <div id="presets" class="controls" aria-label="Budget benchmarks"></div>
+          <div class="next-step">
+            <p id="next-step-copy" aria-live="polite"></p>
+            <button id="next-point" type="button" class="step-button">Go to next step</button>
+          </div>
+          <svg id="frontier" viewBox="0 0 580 270" role="img" aria-labelledby="frontier-svg-title"><title id="frontier-svg-title">Weekly wage versus summed VAEP per 90 for optimal starting elevens</title></svg>
+        </article>
+        <article class="panel xi">
+          <p class="kicker">OPTIMAL STARTING XI</p>
+          <h2 id="xi-heading">The best available 4–4–2</h2>
+          <dl id="totals" class="totals" aria-live="polite"></dl>
+          <div class="table-scroll"><table aria-labelledby="xi-heading"><thead><tr><th scope="col">Player</th><th scope="col">Wage / wk</th><th scope="col">VAEP/90</th></tr></thead><tbody id="xi-rows"></tbody></table></div>
+        </article>
+      </div>
+      <article class="panel market" aria-labelledby="market-heading">
+        <div class="market-heading"><div><p class="kicker">PLAYER MARKET</p><h2 id="market-heading">What value costs by position</h2></div><div id="positions" class="controls" aria-label="Filter by position"></div></div>
+        <p id="market-summary" aria-live="polite"></p>
+        <svg id="scatter" viewBox="0 0 580 270" role="img" aria-labelledby="scatter-svg-title"><title id="scatter-svg-title">Individual player wages versus VAEP per 90</title></svg>
+        <p class="footnote">Each dot is a wage-matched player. Ringed dots are selected in the optimal XI above. The table identifies the selections by name.</p>
+      </article>
+      <footer><p id="coverage"></p><p id="limitations"></p><p><a id="source-link">Pinned research snapshot</a> · <a href="./data/players.json">Player export</a> · <a href="./data/frontier.json">Frontier export</a></p></footer>
+    </section>
+  </main>
+  <script type="module" src="./research.mjs"></script>
+</body>
+</html>
