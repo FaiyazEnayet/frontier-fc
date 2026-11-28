@@ -25,7 +25,9 @@ The draft room shows open positions, weekly spending, remaining budget, and summ
 
 Frontier Lab opens without sign-in. Use the wage slider or a preset to inspect the optimal XI at that cap. The market scatterplot shows weekly wage against VAEP/90 by position. The draft and Lab use the same exported player and frontier data.
 
-[Static Frontier Lab preview](docs/frontier-preview.png) · [Draft room screenshot](docs/draft-review.png)
+<p align="center"><a href="https://frontier-fc.app.space/research.html"><img src="docs/frontier-preview.png" alt="Frontier Lab preview"></a></p>
+
+<p align="center"><a href="https://frontier-fc.app.space/"><img src="docs/draft-review.png" alt="Draft room screenshot"></a></p>
 
 ## Evaluation
 
