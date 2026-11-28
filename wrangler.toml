@@ -8,7 +8,7 @@ binding = "ASSETS"
 not_found_handling = "none"
 run_worker_first = ["/api/*", "/ws/*", "/internal/*", "/v1/*", "/_deepspace/*", "/llms.txt", "/llms-full.txt", "/.well-known/mcp", "/.well-known/mcp.json", "/.well-known/mcp/*"]
 [vars]
-DEEPSPACE_APP_ID = "__APP_ID__"
+DEEPSPACE_APP_ID = "app_01M8FVRTTEM4FETFKS2V8PYMR2"
 APP_NAME = "frontier-fc"
 [[migrations]]
 tag = "v1"
