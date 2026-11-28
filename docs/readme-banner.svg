@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" role="img" aria-labelledby="title desc">
+  <title id="title">Frontier FC</title>
+  <desc id="desc">2015/16 Premier League squad draft under a weekly wage cap</desc>
+  <rect width="1200" height="260" fill="#f4edda"/>
+  <path d="M39 36H1161M39 224H1161" stroke="#a48b53" stroke-width="1"/>
+  <path d="M39 55H46V205H39Z" fill="#795b1b"/>
+  <g fill="#183f30" font-family="Georgia, 'Times New Roman', serif">
+    <text x="73" y="143" font-size="76" letter-spacing="2">Frontier FC</text>
+    <text x="76" y="182" font-size="22">2015/16 Premier League squad draft</text>
+  </g>
+  <g transform="translate(855 59)" fill="none">
+    <rect width="278" height="142" fill="#183f30"/>
+    <path d="M12 12H266V130H12ZM139 12V130M12 45H50V97H12M266 45H228V97H266M12 57H28V85H12M266 57H250V85H266" stroke="#b5c2a4" stroke-opacity=".75"/>
+    <circle cx="139" cy="71" r="22" stroke="#b5c2a4" stroke-opacity=".75"/>
+    <circle cx="139" cy="71" r="2" fill="#edd29a"/>
+    <path d="M35 104H67V84H101V69H166V53H207V41H240" stroke="#edd29a" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="240" cy="41" r="5" fill="#edd29a" stroke="#183f30" stroke-width="2"/>
+  </g>
+</svg>
