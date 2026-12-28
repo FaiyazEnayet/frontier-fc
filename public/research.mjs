@@ -82,7 +82,7 @@ function renderMarket(players, chosen, position) {
     const club = node('small', player.club)
     heading.append(club)
     row.append(heading, node('td', player.position), node('td', money(player.weeklyWage)),
-      node('td', score(player.vaep)), node('td', selected.has(player.id) ? 'Selected' : '—'))
+      node('td', score(player.vaep)), node('td', selected.has(player.id) ? 'Selected' : '-'))
     return row
   }))
   const count = visible.filter(player => selected.has(player.id)).length
